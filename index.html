@@ -13,10 +13,9 @@
 <body>
   <header class="bar">
     <h1>GateCraft</h1>
-    <label class="preset">
-      <span>Load preset</span>
-      <select id="preset"><option value="">Choose a circuit</option></select>
-    </label>
+    <div class="group presets" id="presets" role="group" aria-labelledby="presets-title">
+      <span id="presets-title">Load preset</span>
+    </div>
     <div class="group" role="group" aria-label="Edit">
       <button type="button" id="undo" title="Undo (Ctrl+Z)">Undo</button>
       <button type="button" id="redo" title="Redo (Ctrl+Y)">Redo</button>

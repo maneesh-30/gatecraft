@@ -12,8 +12,8 @@ Built for Script Wars 2026 (Task 05) with plain HTML, CSS and JavaScript. No lib
 
 1. The SR latch is already on the board. Click **S** on, then off. Q stays lit: the circuit remembered.
 2. Click **R** on, then off. Q goes dark and stays dark.
-3. Load **Full adder** from the preset menu and click the toggles. The matching truth table row lights up.
-4. Load **Clocked D latch** and flip **D**. On the timing diagram, Q only follows D while Clk is high.
+3. Press **Full adder** in the preset row and click the toggles. The matching truth table row lights up.
+4. Press **Clocked D latch** and flip **D**. On the timing diagram, Q only follows D while Clk is high.
 
 | Clocked D latch | Full adder |
 |---|---|
@@ -35,7 +35,7 @@ Built for Script Wars 2026 (Task 05) with plain HTML, CSS and JavaScript. No lib
 **Checkpoint 3: save, load and presets**
 - JSON export and import. Files are fully checked first, so a bad file never touches your board
 - Autosave to `localStorage`, including latched bits
-- Five presets: SR latch, half adder, full adder, ring oscillator and clocked D latch
+- Five one-click presets: SR latch, half adder, full adder, ring oscillator and clocked D latch
 
 **Beyond the brief**
 - A live timing diagram for every toggle, clock and LED

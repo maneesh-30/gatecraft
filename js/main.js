@@ -218,7 +218,7 @@ $('board').addEventListener('keydown', (event) => {
 });
 
 addEventListener('keydown', (event) => {
-  if (event.target.matches('input, select')) return;
+  if (event.target.matches('input')) return;
   const key = event.key.toLowerCase();
   if (event.ctrlKey || event.metaKey) {
     if (key === 'z') (event.shiftKey ? redo : undo)();
@@ -314,15 +314,17 @@ $('clear').addEventListener('click', () => {
   say('Board cleared. Undo brings it back.');
 });
 
-for (const { key, name } of presetList) $('preset').append(new Option(name, key));
-$('preset').addEventListener('change', ({ target }) => {
-  const preset = presetList.find(({ key }) => key === target.value);
-  if (!preset) return;
-  edit(() => replaceCircuit(buildPreset(preset.key)));
-  setRunning(true);
-  say(preset.note);
-  target.value = '';
-});
+for (const { key, name, note } of presetList) {
+  const button = element('button', name);
+  button.type = 'button';
+  button.dataset.preset = key;
+  button.addEventListener('click', () => {
+    edit(() => replaceCircuit(buildPreset(key)));
+    setRunning(true);
+    say(`${note} Undo brings your last board back.`);
+  });
+  $('presets').append(button);
+}
 
 $('export').addEventListener('click', () => {
   downloadJSON(circuit, 'gatecraft-circuit.json');

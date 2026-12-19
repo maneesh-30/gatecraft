@@ -34,7 +34,7 @@ h2 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
 .hint { color: var(--silk-dim); font-size: 14px; }
 
 /* Controls */
-button, select, input[type="text"], input[type="number"] {
+button, input[type="text"], input[type="number"] {
   font: inherit;
   color: var(--silk);
   background: var(--mask-raised);
@@ -44,7 +44,7 @@ button, select, input[type="text"], input[type="number"] {
   padding: 5px 12px;
 }
 button { cursor: pointer; }
-button:hover:not(:disabled), select:hover { background: #195c48; border-color: var(--silk-dim); }
+button:hover:not(:disabled) { background: #195c48; border-color: var(--silk-dim); }
 button:active:not(:disabled) { transform: translateY(1px); }
 button:disabled { color: #7fa596; background: transparent; cursor: default; }
 .primary { background: var(--live); border-color: var(--live); color: #231a00; font-weight: 600; min-width: 76px; }
@@ -63,7 +63,8 @@ input[type="range"] { accent-color: var(--live); }
   border-bottom: 1px solid var(--line);
 }
 .group { display: flex; flex-wrap: wrap; gap: 6px; }
-.preset { display: flex; align-items: center; gap: 8px; margin-right: auto; }
+.presets { align-items: center; margin-right: auto; }
+.presets span { color: var(--silk-dim); margin-right: 4px; }
 
 main {
   display: grid;
@@ -173,6 +174,6 @@ tr.now td { color: var(--live); font-weight: 700; }
 }
 @media (max-width: 600px) {
   .readout, .speed { margin-left: 0; }
-  .preset { margin-right: 0; }
+  .presets { margin-right: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .gate .knob { transition: none; } }

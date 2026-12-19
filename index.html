@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07251c">
+  <meta name="description" content="Place and wire logic gates, then watch signals move one tick at a time. Built with plain HTML, CSS and JavaScript.">
+  <title>GateCraft: digital logic simulator</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2307251c'/%3E%3Cpath d='M7 8h8a8 8 0 0 1 0 16H7z' fill='none' stroke='%23ffd23f' stroke-width='3'/%3E%3Cpath d='M23 16h6' stroke='%23ffd23f' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <h1>GateCraft</h1>
+    <label class="preset">
+      <span>Load preset</span>
+      <select id="preset"><option value="">Choose a circuit</option></select>
+    </label>
+    <div class="group" role="group" aria-label="Edit">
+      <button type="button" id="undo" title="Undo (Ctrl+Z)">Undo</button>
+      <button type="button" id="redo" title="Redo (Ctrl+Y)">Redo</button>
+      <button type="button" id="clear">Clear board</button>
+    </div>
+    <div class="group" role="group" aria-label="File">
+      <button type="button" id="import">Import JSON</button>
+      <button type="button" id="export">Export JSON</button>
+      <input type="file" id="file" accept=".json,application/json" aria-label="Circuit file" hidden>
+    </div>
+  </header>
+
+  <main>
+    <section class="parts" aria-labelledby="parts-title">
+      <h2 id="parts-title">Parts</h2>
+      <p class="hint">Click to place, or drag onto the board.</p>
+      <div id="palette"></div>
+    </section>
+
+    <section class="bench" aria-label="Circuit board">
+      <div class="transport" role="group" aria-label="Simulation">
+        <button type="button" id="play" class="primary" title="Play or pause (Space)">Pause</button>
+        <button type="button" id="step" title="Advance one tick (.)">Step 1 tick</button>
+        <button type="button" id="reset" title="Set every signal back to its power-on state">Power cycle</button>
+        <label class="speed">
+          <span>Speed</span>
+          <input type="range" id="speed" min="1" max="60" value="12">
+          <output id="speed-value" for="speed">12 ticks/s</output>
+        </label>
+        <dl class="readout">
+          <div><dt>Tick</dt><dd id="tick">0</dd></div>
+          <div><dt>State</dt><dd id="state">Stable</dd></div>
+        </dl>
+      </div>
+      <div class="board-scroll" id="board-scroll">
+        <svg id="board" role="group" aria-label="Workspace. Tab to a pin and press Enter to start a wire."></svg>
+      </div>
+      <p id="message" role="status"></p>
+    </section>
+
+    <aside class="side">
+      <section aria-labelledby="selected-title">
+        <h2 id="selected-title">Selected part</h2>
+        <p class="hint" id="nothing-selected">Select a part to rename or delete it.</p>
+        <form id="inspector" hidden>
+          <p id="inspector-type"></p>
+          <label>Label <input type="text" id="gate-label" maxlength="12" autocomplete="off"></label>
+          <label id="half-period-row">Ticks per half wave <input type="number" id="half-period" min="1" max="64"></label>
+          <button type="button" id="delete" class="danger">Delete part</button>
+        </form>
+      </section>
+      <section aria-labelledby="truth-title">
+        <h2 id="truth-title">Truth table</h2>
+        <div id="truth" tabindex="0" role="region" aria-labelledby="truth-title"></div>
+      </section>
+    </aside>
+
+    <section class="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title">Timing diagram</h2>
+      <div class="scope-scroll" tabindex="0" role="region" aria-labelledby="scope-title">
+        <canvas id="scope" role="img" aria-label="Square waves for every toggle, clock and LED"></canvas>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

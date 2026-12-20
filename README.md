@@ -54,6 +54,23 @@ Built for Script Wars 2026 (Task 05) with plain HTML, CSS and JavaScript. No lib
 | Esc | Cancel a wire |
 | Ctrl+Z / Ctrl+Y | Undo / redo |
 
+## User stories
+
+Every story in the brief is done, with the optional ones:
+
+- [x] Workspace with AND, OR, NOT, XOR, Toggle and LED: press or drag any part under **Parts**, then drag it around the board
+- [x] Wires from an output pin to an input pin, deleted with a click
+- [x] HIGH and LOW shown live on wires, pins and LEDs: flip a toggle on any preset
+- [x] Double-buffered tick engine with Play, Pause, **Step 1 tick** and a speed slider
+- [x] Feedback loops run without a stack overflow: **SR latch** holds its state, **Ring oscillator** never settles
+- [x] Deleting a part also deletes every wire attached to it: select one and press Delete
+- [x] At least three presets in one click: there are five
+- [x] **Export JSON** and **Import JSON**, with a readable message for a bad file
+- [x] Autosave: change something and reload the page
+- [x] No console errors while wiring, deleting, importing and exporting
+- [x] Optional: a Clock part, and NAND and NOR
+- [x] Tick loop, JSON format and both questions answered below
+
 ## How the simulation works
 
 Each tick has two phases, in `stepSimulation()` ([js/engine.js](js/engine.js)):

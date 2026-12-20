@@ -104,8 +104,14 @@ main {
 
 /* Board */
 .board-scroll { overflow: auto; border: 2px solid var(--line); border-radius: 8px; background: var(--mask); }
-#board { display: block; width: 100%; min-width: 760px; height: auto; user-select: none; -webkit-user-select: none; }
-#message { min-height: 1.45em; margin-top: 8px; color: var(--silk-dim); }
+/* Once zoomed, the frame keeps the size it had and the board scrolls inside it. */
+.board-scroll.zoomed { width: 100%; aspect-ratio: 56 / 30; min-height: 411px; }
+#board { display: block; width: calc(100% * var(--zoom, 1)); min-width: calc(760px * var(--zoom, 1)); height: auto; user-select: none; -webkit-user-select: none; }
+.below { display: flex; align-items: flex-start; gap: 16px; margin-top: 8px; }
+.zoom { flex: none; flex-wrap: nowrap; }
+.zoom button { min-width: 40px; }
+#zoom-fit { min-width: 68px; font-variant-numeric: tabular-nums; }
+#message { flex: 1; min-width: 0; min-height: 1.45em; color: var(--silk-dim); }
 #message.error { color: #ffb3a8; }
 
 .grid-dot { fill: #2d6d58; }

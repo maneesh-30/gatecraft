@@ -41,6 +41,7 @@ Built for Script Wars 2026 (Task 05) with plain HTML, CSS and JavaScript. No lib
 - A live timing diagram for every toggle, clock and LED
 - An automatic truth table that also detects memory (`M`) and outputs that never settle (`~`)
 - Undo and redo for every edit
+- Zoom up to 300% with the buttons, the keyboard, or Ctrl and the mouse wheel
 
 ### Keyboard
 
@@ -52,6 +53,7 @@ Built for Script Wars 2026 (Task 05) with plain HTML, CSS and JavaScript. No lib
 | Delete | Delete the focused part or wire |
 | Space / `.` | Play or pause (when no part is focused) / step one tick |
 | Esc | Cancel a wire |
+| + / - / 0 | Zoom in / zoom out / show the whole board |
 | Ctrl+Z / Ctrl+Y | Undo / redo |
 
 ## User stories

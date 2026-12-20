@@ -233,6 +233,9 @@ addEventListener('keydown', (event) => {
   else if ((key === 'delete' || key === 'backspace') && selectedId) deleteGate(selectedId);
   else if (key === ' ' && !event.target.matches('button')) setRunning(!running);
   else if (key === '.') stepOnce();
+  else if (key === '+' || key === '=') zoomIn();
+  else if (key === '-') zoomOut();
+  else if (key === '0') zoomToFit();
   else return;
   event.preventDefault();
 });
@@ -301,6 +304,49 @@ function visibleCentre() {
     y: Math.min(BOARD.rows, Math.max(0, point.y / CELL)) - GATE_SIZE.rows / 2,
   };
 }
+
+/* ---------- Zoom ---------- */
+
+const MAX_ZOOM = 3;
+let zoom = 1; // 1 shows the whole board
+
+/** Zooms while keeping one point of the board still: the pointer, or else the middle. */
+function setZoom(next, clientX, clientY) {
+  const frame = $('board-scroll');
+  const box = frame.getBoundingClientRect();
+  const x = clientX === undefined ? frame.clientWidth / 2 : clientX - box.left;
+  const y = clientY === undefined ? frame.clientHeight / 2 : clientY - box.top;
+  const target = Math.min(MAX_ZOOM, Math.max(1, next));
+  const growth = target / zoom;
+  const left = (frame.scrollLeft + x) * growth - x;
+  const top = (frame.scrollTop + y) * growth - y;
+
+  zoom = target;
+  $('board').style.setProperty('--zoom', zoom);
+  frame.classList.toggle('zoomed', zoom > 1);
+  frame.scrollLeft = left;
+  frame.scrollTop = top;
+  $('zoom-fit').textContent = `${Math.round(zoom * 100)}%`;
+  $('zoom-out').disabled = $('zoom-fit').disabled = zoom === 1;
+  $('zoom-in').disabled = zoom === MAX_ZOOM;
+}
+
+const ZOOM_STEP = 0.25;
+const zoomIn = () => setZoom((Math.floor(zoom / ZOOM_STEP + 0.01) + 1) * ZOOM_STEP);
+const zoomOut = () => setZoom((Math.ceil(zoom / ZOOM_STEP - 0.01) - 1) * ZOOM_STEP);
+const zoomToFit = () => setZoom(1);
+
+$('zoom-in').addEventListener('click', zoomIn);
+$('zoom-out').addEventListener('click', zoomOut);
+$('zoom-fit').addEventListener('click', zoomToFit);
+// A pinch on a trackpad arrives as a wheel event with Ctrl held.
+$('board-scroll').addEventListener('wheel', (event) => {
+  if (!event.ctrlKey && !event.metaKey) return;
+  event.preventDefault();
+  const pixels = event.deltaMode === 0 ? event.deltaY : event.deltaY * 33; // some mice count in lines
+  setZoom(zoom * Math.exp(-pixels / 500), event.clientX, event.clientY);
+}, { passive: false });
+setZoom(1);
 
 /* ---------- Toolbar ---------- */
 

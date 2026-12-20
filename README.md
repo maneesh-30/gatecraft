@@ -40,7 +40,7 @@ Built for Script Wars 2026 (Task 05) with plain HTML, CSS and JavaScript. No lib
 **Beyond the brief**
 - A live timing diagram for every toggle, clock and LED
 - An automatic truth table that also detects memory (`M`) and outputs that never settle (`~`)
-- Undo and redo for every edit
+- Undo and redo for every edit, switches included
 - Zoom up to 300% with the buttons, the keyboard, or Ctrl and the mouse wheel
 
 ### Keyboard

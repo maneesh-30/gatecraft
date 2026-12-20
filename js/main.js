@@ -53,10 +53,14 @@ function refresh() {
   renderTruthTable();
   renderInspector();
   renderSignals();
-  $('undo').disabled = !history.canUndo;
-  $('redo').disabled = !history.canRedo;
+  renderHistoryButtons();
   $('clear').disabled = circuit.gates.size === 0;
   save();
+}
+
+function renderHistoryButtons() {
+  $('undo').disabled = !history.canUndo;
+  $('redo').disabled = !history.canRedo;
 }
 
 function save() {
@@ -85,8 +89,11 @@ function deleteWire(id) {
   say('Wire deleted. Undo brings it back.');
 }
 
+/** Undoable like any edit. The board keeps its shape, so there is nothing to redraw. */
 function flip(gate) {
+  history.record(JSON.stringify(circuit));
   gate.on = !gate.on;
+  renderHistoryButtons();
   if (!running) say(`${describe(gate)} is ${gate.on ? 'on' : 'off'}. Press Step to let the signal move.`);
   save();
 }

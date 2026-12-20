@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#07251c">
   <meta name="description" content="Place and wire logic gates, then watch signals move one tick at a time. Built with plain HTML, CSS and JavaScript.">
   <title>GateCraft: digital logic simulator</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2307251c'/%3E%3Cpath d='M7 8h8a8 8 0 0 1 0 16H7z' fill='none' stroke='%23ffd23f' stroke-width='3'/%3E%3Cpath d='M23 16h6' stroke='%23ffd23f' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='5'%20fill='%2307251c'/%3E%3Cpath%20d='M7%208h8a8%208%200%200%201%200%2016H7z'%20fill='none'%20stroke='%23ffd23f'%20stroke-width='3'/%3E%3Cpath%20d='M23%2016h6'%20stroke='%23ffd23f'%20stroke-width='3'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/main.js"></script>
 </head>
@@ -40,11 +40,11 @@
         <button type="button" id="play" class="primary" title="Play or pause (Space)">Pause</button>
         <button type="button" id="step" title="Advance one tick (.)">Step 1 tick</button>
         <button type="button" id="reset" title="Set every signal back to its power-on state">Power cycle</button>
-        <label class="speed">
-          <span>Speed</span>
+        <div class="speed">
+          <label for="speed">Speed</label>
           <input type="range" id="speed" min="1" max="60" value="12">
           <output id="speed-value" for="speed">12 ticks/s</output>
-        </label>
+        </div>
         <dl class="readout">
           <div><dt>Tick</dt><dd id="tick">0</dd></div>
           <div><dt>State</dt><dd id="state">Stable</dd></div>

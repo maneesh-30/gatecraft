@@ -10,6 +10,7 @@ import { Circuit } from './circuit.js';
 import { evaluateGate, powerUp, readInputs } from './engine.js';
 
 export const MAX_TABLE_INPUTS = 4;
+export const MAX_TABLE_PARTS = 100; // settling a long loop for every row takes too long
 export const HOLD = 'hold';
 export const UNSTABLE = 'unstable';
 
@@ -28,6 +29,7 @@ export function truthTable(circuit) {
   if (all.some((gate) => gate.type === 'CLOCK')) return { reason: 'Clocked circuits change over time. Read the timing diagram instead.' };
   if (!inputs.length || !outputs.length) return { reason: 'Add at least one toggle and one LED to see a truth table.' };
   if (inputs.length > MAX_TABLE_INPUTS) return { reason: `Truth tables cover up to ${MAX_TABLE_INPUTS} toggles. This board has ${inputs.length}.` };
+  if (all.length > MAX_TABLE_PARTS) return { reason: `Truth tables cover up to ${MAX_TABLE_PARTS} parts. This board has ${all.length}.` };
 
   const forward = Circuit.fromJSON(circuit.toJSON());
   const backward = Circuit.fromJSON(circuit.toJSON());

@@ -134,14 +134,14 @@ $('board').addEventListener('pointerdown', (event) => {
   }
   const gateElement = event.target.closest('.gate');
   if (gateElement) {
-    const gate = circuit.gates.get(gateElement.dataset.gate);
+    if (pending) setPending(null);
+    select(gateElement.dataset.gate);
+    const gate = circuit.gates.get(selectedId);
     const point = view.toBoard(event.clientX, event.clientY);
     drag = {
       kind: 'gate', gate, element: gateElement, moved: false, x: event.clientX, y: event.clientY,
       offsetX: point.x - gate.x * CELL, offsetY: point.y - gate.y * CELL, before: JSON.stringify(circuit),
     };
-    if (pending) setPending(null);
-    select(gate.id);
     return;
   }
   if (event.target.closest('.wire')) return;
@@ -155,6 +155,10 @@ addEventListener('pointermove', (event) => {
   if (!drag.moved && Math.hypot(event.clientX - drag.x, event.clientY - drag.y) < DRAG_THRESHOLD) return;
   drag.moved = true;
   if (drag.kind !== 'gate') return;
+  if (!circuit.gates.has(drag.gate.id)) { // deleted or undone from the keyboard, mid-drag
+    drag = null;
+    return;
+  }
   const point = view.toBoard(event.clientX, event.clientY);
   drag.element.classList.add('dragging');
   circuit.moveGate(drag.gate.id, (point.x - drag.offsetX) / CELL, (point.y - drag.offsetY) / CELL);
@@ -173,6 +177,7 @@ addEventListener('pointerup', (event) => {
     return;
   }
   finished.element.classList.remove('dragging');
+  if (!circuit.gates.has(finished.gate.id)) return;
   if (finished.moved) {
     history.record(finished.before);
     refresh();
@@ -218,7 +223,7 @@ $('board').addEventListener('keydown', (event) => {
 });
 
 addEventListener('keydown', (event) => {
-  if (event.target.matches('input')) return;
+  if (event.target.matches('input:not([type="range"])')) return;
   const key = event.key.toLowerCase();
   if (event.ctrlKey || event.metaKey) {
     if (key === 'z') (event.shiftKey ? redo : undo)();
@@ -357,6 +362,8 @@ function parseJSON(text) {
 
 function select(id) {
   if (selectedId === id) return;
+  // Leaving a field applies what was typed, which has to reach the part it was for.
+  if ($('inspector').contains(document.activeElement)) document.activeElement.blur();
   selectedId = id;
   view.syncStructure(circuit, selectedId);
   renderInspector();
@@ -376,11 +383,13 @@ function renderInspector() {
 
 $('inspector').addEventListener('submit', (event) => event.preventDefault());
 $('gate-label').addEventListener('change', ({ target }) => {
-  edit(() => { circuit.gates.get(selectedId).label = target.value.trim(); });
+  const gate = circuit.gates.get(selectedId);
+  if (gate) edit(() => { gate.label = target.value.trim(); });
 });
 $('half-period').addEventListener('change', ({ target }) => {
   const ticks = Math.min(64, Math.max(1, Math.round(Number(target.value)) || 1));
-  edit(() => { circuit.gates.get(selectedId).halfPeriod = ticks; });
+  const gate = circuit.gates.get(selectedId);
+  if (gate) edit(() => { gate.halfPeriod = ticks; });
 });
 $('delete').addEventListener('click', () => deleteGate(selectedId));
 

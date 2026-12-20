@@ -10,8 +10,8 @@ Built for Script Wars 2026 (Task 05) with plain HTML, CSS and JavaScript. No lib
 
 ## Try it in 30 seconds
 
-1. The SR latch is already on the board. Click **S** on, then off. Q stays lit: the circuit remembered.
-2. Click **R** on, then off. Q goes dark and stays dark.
+1. The SR latch is already on the board, with Q lit. Click **R** on, then off. Q stays dark: the circuit remembered.
+2. Click **S** on, then off. Q lights up again and stays lit.
 3. Press **Full adder** in the preset row and click the toggles. The matching truth table row lights up.
 4. Press **Clocked D latch** and flip **D**. On the timing diagram, Q only follows D while Clk is high.
 
@@ -50,7 +50,7 @@ Built for Script Wars 2026 (Task 05) with plain HTML, CSS and JavaScript. No lib
 | Enter | Flip a toggle, start or finish a wire, or delete a focused wire |
 | Arrow keys | Move the focused part |
 | Delete | Delete the focused part or wire |
-| Space / `.` | Play or pause / step one tick |
+| Space / `.` | Play or pause (when no part is focused) / step one tick |
 | Esc | Cancel a wire |
 | Ctrl+Z / Ctrl+Y | Undo / redo |
 
